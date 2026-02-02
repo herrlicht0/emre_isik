@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emre Işık | Personal Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+<style>
+:root{
+ --bg:#ffffff;
+ --text:#111;
+ --sub:#555;
+ --card:#f4f4f4;
+ --accent:#1f2937;        /* light mode button */
+ --accent-hover:#374151;
+}
+[data-theme="dark"]{
+ --bg:#0f172a;
+ --text:#e5e7eb;
+ --sub:#94a3b8;
+ --card:#020617;
+ --accent:#e5e7eb;        /* dark mode button */
+ --accent-hover:#cbd5e1;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);transition:0.3s}
+
+/* HERO / TOP */
+header{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ background:linear-gradient(180deg,var(--card) 70%, var(--bg) 100%);
+ animation:fadeIn 1.2s;
+ padding:20px
+}
+
+.top-box{
+ background:var(--card);
+ padding:35px 40px;
+ border-radius:24px;
+ box-shadow:0 10px 30px rgba(0,0,0,0.15);
+ border:1px solid rgba(0,0,0,0.08);
+}
+[data-theme="dark"] .top-box{
+ border:1px solid rgba(255,255,255,0.15);
+ box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+h1{font-size:3rem}
+.subtitle{margin-top:12px;color:var(--sub);max-width:700px}
+
+.controls{
+ margin-top:18px;
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ justify-content:center
+}
+.controls button{
+ padding:8px 14px;
+ border:none;
+ border-radius:6px;
+ cursor:pointer;
+ background:var(--accent);
+ color:var(--bg);
+ font-weight:bold;
+ transition:0.3s
+}
+.controls button:hover{background:var(--accent-hover)}
+
+.profile-links{
+ margin-top:18px;
+ display:flex;
+ gap:16px;
+ justify-content:center
+}
+.profile-links a{
+ width:46px;
+ height:46px;
+ background:var(--card);
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 4px 12px rgba(0,0,0,0.2);
+ transition:0.3s;
+ border:1px solid rgba(0,0,0,0.1);
+}
+[data-theme="dark"] .profile-links a{
+ border:1px solid rgba(255,255,255,0.25);
+ box-shadow:0 6px 16px rgba(0,0,0,0.6);
+}
+.profile-links a:hover{transform:translateY(-4px)}
+.profile-links img{width:24px;height:24px}
+
+section{
+ max-width:950px;
+ margin:auto;
+ padding:90px 20px;
+ opacity:0;
+ transform:translateY(40px);
+ transition:1s
+}
+section.show{opacity:1;transform:translateY(0)}
+
+.card{
+ background:var(--card);
+ padding:32px;
+ border-radius:22px;
+ margin-bottom:40px
+}
+
+h2{
+ margin-bottom:20px;
+ border-bottom:2px solid var(--text);
+ display:inline-block
+}
+
+.list{margin-top:15px}
+.list li{margin-bottom:10px}
+
+.contact-box{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.contact-item{background:var(--bg);padding:22px;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,0.15)}
+
+footer{text-align:center;padding:60px;color:var(--sub)}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:768px){
+ .contact-box{grid-template-columns:1fr}
+ h1{font-size:2.3rem}
+ .top-box{padding:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top-box">
+  <h1>Emre Işık</h1>
+  <p class="subtitle" id="heroText">Student | Exchange Year 2025–2026 | Multilingual | International Mindset</p>
+
+  <div class="controls">
+   <button onclick="setLang('tr')">TR</button>
+   <button onclick="setLang('en')">EN</button>
+   <button onclick="setLang('de')">DE</button>
+   <button onclick="toggleTheme()">🌙 / ☀️</button>
+  </div>
+
+  <div class="profile-links">
+   <a href="https://www.linkedin.com" target="_blank" title="LinkedIn">
+    <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn">
+   </a>
+   <a href="https://github.com" target="_blank" title="GitHub">
+    <img id="githubIcon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub">
+   </a>
+  </div>
+ </div>
+</header>
+
+<section id="about" class="card"></section>
+<section id="vision" class="card"></section>
+<section id="edu" class="card"></section>
+<section id="skills" class="card"></section>
+<section id="projects" class="card"></section>
+<section id="contact" class="card"></section>
+
+<footer>
+<p>© 2026 Emre Işık | Personal Website</p>
+</footer>
+
+<script>
+const githubLight = "https://cdn-icons-png.flaticon.com/512/25/25231.png"; // dark logo
+const githubDark  = "https://cdn-icons-png.flaticon.com/512/733/733553.png"; // light logo
+
+const data={
+ tr:{
+  hero:"Öğrenci | 2025–2026 Değişim Yılı | Çok Dilli | Uluslararası vizyon",
+  about:`<h2>Hakkımda</h2><p>Emre Işık, İelev Gymnasium'da öğrenim gören, akademik disiplini, sorumluluk bilinci ve entelektüel merakı ile öne çıkan bir öğrencidir. Uluslararası bakış açısına sahip, kültürlerarası iletişim konusunda yetkin ve sürekli kendini geliştirmeyi hedefleyen bir bireydir.</p><p>2025–2026 eğitim yılında Almanya'da Friedrich-Eugens-Gymnasium'da değişim öğrencisi olarak eğitim alacaktır. Bu süreç, onun hem akademik hem de kişisel gelişiminde önemli bir dönüm noktasıdır.</p>`,
+  vision:`<h2>Vizyon & Değerler</h2><p>Bilgiye dayalı karar alma, etik değerler, sorumluluk bilinci ve toplumsal katkı Emre Işık'ın temel yaşam prensiplerini oluşturur. Hedefi, akademik başarıyı sosyal fayda ile birleştiren, uluslararası ölçekte etkili bir birey olmaktır.</p>`,
+  edu:`<h2>Eğitim</h2><ul class="list"><li>İelev Gymnasium – Öğrenci</li><li>2025–2026 Friedrich-Eugens-Gymnasium – Almanya (Değişim Programı)</li></ul>`,
+  skills:`<h2>Yetkinlikler</h2><ul class="list"><li>Çok dilli iletişim (Türkçe, İngilizce, Almanca)</li><li>Analitik düşünme ve problem çözme</li><li>Liderlik ve takım çalışması</li><li>Kültürlerarası uyum</li><li>Akademik disiplin</li><li>Stratejik düşünme</li></ul>`,
+  projects:`<h2>Akademik & Sosyal Faaliyetler</h2><p>Uluslararası değişim programları, okul içi akademik projeler, sosyal sorumluluk faaliyetleri ve kültürel etkileşim projeleri içerisinde aktif rol almaktadır. Bu faaliyetler, onun çok yönlü bir birey olarak gelişmesini desteklemektedir.</p>`,
+  contact:`<h2>İletişim</h2><div class="contact-box"><div class="contact-item"><strong>Email</strong><p>emre@example.com</p></div><div class="contact-item"><strong>Telefon</strong><p>+90 5XX XXX XX XX</p></div><div class="contact-item"><strong>Konum</strong><p>İstanbul / Türkiye</p></div><div class="contact-item"><strong>LinkedIn</strong><p>linkedin.com/in/emreisik</p></div></div>`
+ },
+ en:{
+  hero:"Student | Exchange Year 2025–2026 | Multilingual | International Vision",
+  about:`<h2>About Me</h2><p>Emre Işık is a student at İelev Gymnasium, distinguished by academic discipline, responsibility, and intellectual curiosity. He is internationally oriented and highly competent in intercultural communication.</p><p>In the 2025–2026 academic year, he will study in Germany as an exchange student at Friedrich-Eugens-Gymnasium, marking a major milestone in his academic and personal development.</p>`,
+  vision:`<h2>Vision & Values</h2><p>Ethics, responsibility, knowledge-based decision making, and social contribution form the foundation of his personal values. His goal is to become a globally effective individual who combines academic success with social impact.</p>`,
+  edu:`<h2>Education</h2><ul class="list"><li>İelev Gymnasium – Student</li><li>Exchange Year 2025–2026: Friedrich-Eugens-Gymnasium (Germany)</li></ul>`,
+  skills:`<h2>Skills</h2><ul class="list"><li>Multilingual communication (Turkish, English, German)</li><li>Analytical thinking</li><li>Leadership & teamwork</li><li>Intercultural competence</li><li>Academic discipline</li><li>Strategic thinking</li></ul>`,
+  projects:`<h2>Academic & Social Activities</h2><p>Active involvement in international exchange programs, academic projects, social responsibility initiatives, and cultural interaction activities that support holistic personal development.</p>`,
+  contact:`<h2>Contact</h2><div class="contact-box"><div class="contact-item"><strong>Email</strong><p>emre@example.com</p></div><div class="contact-item"><strong>Phone</strong><p>+90 5XX XXX XX XX</p></div><div class="contact-item"><strong>Location</strong><p>Istanbul / Turkey</p></div><div class="contact-item"><strong>LinkedIn</strong><p>linkedin.com/in/emreisik</p></div></div>`
+ },
+ de:{
+  hero:"Schüler | Austauschjahr 2025–2026 | Mehrsprachig | Internationale Vision",
+  about:`<h2>Über mich</h2><p>Emre Işık ist Schüler am İelev Gymnasium und zeichnet sich durch akademische Disziplin, Verantwortungsbewusstsein und intellektuelle Neugier aus. Er besitzt eine starke internationale Ausrichtung und interkulturelle Kompetenz.</p><p>Im Schuljahr 2025–2026 wird er als Austauschschüler am Friedrich-Eugens-Gymnasium in Deutschland studieren.</p>`,
+  vision:`<h2>Vision & Werte</h2><p>Ethik, Verantwortung, wissensbasierte Entscheidungen und gesellschaftlicher Beitrag bilden die Grundlage seiner Werte. Ziel ist es, akademischen Erfolg mit sozialer Wirkung zu verbinden.</p>`,
+  edu:`<h2>Bildung</h2><ul class="list"><li>İelev Gymnasium – Schüler</li><li>Austauschjahr 2025–2026: Friedrich-Eugens-Gymnasium (Deutschland)</li></ul>`,
+  skills:`<h2>Kompetenzen</h2><ul class="list"><li>Mehrsprachige Kommunikation (Türkisch, Englisch, Deutsch)</li><li>Analytisches Denken</li><li>Führung & Teamarbeit</li><li>Interkulturelle Kompetenz</li><li>Akademische Disziplin</li><li>Strategisches Denken</li></ul>`,
+  projects:`<h2>Akademische & Soziale Aktivitäten</h2><p>Aktive Teilnahme an Austauschprogrammen, schulischen Projekten, sozialen Initiativen und kulturellen Aktivitäten zur ganzheitlichen Persönlichkeitsentwicklung.</p>`,
+  contact:`<h2>Kontakt</h2><div class="contact-box"><div class="contact-item"><strong>Email</strong><p>emre@example.com</p></div><div class="contact-item"><strong>Telefon</strong><p>+90 5XX XXX XX XX</p></div><div class="contact-item"><strong>Ort</strong><p>Istanbul / Türkei</p></div><div class="contact-item"><strong>LinkedIn</strong><p>linkedin.com/in/emreisik</p></div></div>`
+ }
+}
+
+function setLang(l){
+ document.getElementById('heroText').innerText=data[l].hero;
+ about.innerHTML=data[l].about;
+ vision.innerHTML=data[l].vision;
+ edu.innerHTML=data[l].edu;
+ skills.innerHTML=data[l].skills;
+ projects.innerHTML=data[l].projects;
+ contact.innerHTML=data[l].contact;
+}
+setLang('en');
+
+function toggleTheme(){
+ if(document.body.getAttribute('data-theme')==='dark'){
+  document.body.removeAttribute('data-theme');
+  document.getElementById('githubIcon').src = githubLight;
+ }else{
+  document.body.setAttribute('data-theme','dark');
+  document.getElementById('githubIcon').src = githubDark;
+ }
+}
+
+const sections=document.querySelectorAll('section');
+window.addEventListener('scroll',()=>{
+ sections.forEach(sec=>{
+  const top=sec.getBoundingClientRect().top;
+  if(top<window.innerHeight-120){sec.classList.add('show');}
+ })
+});
+</script>
+
+</body>
+</html>
